@@ -1,6 +1,6 @@
-# Our Docker image will be based on ruby:2-slim
+# Our Docker image will be based on ruby:3.1-slim-bookworm
 # it is a very light docker image.
-FROM ruby:2-slim
+FROM ruby:3.1-slim-bookworm
 LABEL author="Sujay Kundu"
 LABEL version="1.0.3"
 
@@ -13,10 +13,9 @@ RUN apt-get update && \
     build-essential \
     ca-certificates \
     curl \
-    libffi7 \
+    libffi8 \
     make \
     shellcheck \
-    libffi7 \
     git-all \
     && gem install bundler:2.3.26 \
     && bundle config --global silence_root_warning 1
